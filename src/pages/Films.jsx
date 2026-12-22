@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import FilmList from '../components/FilmList.jsx'
-import films from '../data/films.js'
 
-function Films() {
+function Films({ films }) {
   const [search, setSearch] = useState('')
   const filteredFilms = films.filter((film) =>
     film.titre.toLowerCase().includes(search.trim().toLowerCase()),

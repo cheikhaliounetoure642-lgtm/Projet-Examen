@@ -1,11 +1,30 @@
-function AjouterFilm({ onAjouter }) {
+import { useNavigate } from 'react-router-dom'
 
+function AjouterFilm({ onAjouter }) {
+  const navigate = useNavigate()
+
+  function handleSubmit(event) {
+    event.preventDefault()
+    const formData = new FormData(event.currentTarget)
+    const titre = String(formData.get('titre')).trim()
+    const image = String(formData.get('image')).trim()
+
+    onAjouter({
+      titre,
+      realisateur: String(formData.get('realisateur')).trim(),
+      annee: Number(formData.get('annee')),
+      note: Number(formData.get('note')),
+      genre: String(formData.get('genre')),
+      image: image || `https://placehold.co/300x400?text=${encodeURIComponent(titre)}`,
+    })
+    navigate('/films')
+  }
 
   return (
     <div className="row justify-content-center">
       <div className="col-lg-8">
         <h2 className="mb-4">Ajouter un film</h2>
-        <form className="card card-body shadow-sm" >
+        <form className="card card-body shadow-sm" onSubmit={handleSubmit}>
          
           <div className="mb-3">
             <label className="form-label">Titre *</label>
